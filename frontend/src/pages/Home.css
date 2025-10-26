@@ -1,0 +1,24 @@
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #657786;
+}
+
+.no-posts {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.no-posts p {
+  color: #657786;
+  font-size: 16px;
+}
+
+.load-more-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+}

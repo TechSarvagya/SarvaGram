@@ -11,25 +11,25 @@ class PostViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        queryset = Post.objects.all()
+        all_posts = Post.objects.all()
         user_id = self.request.query_params.get('user_id', None)
         if user_id:
-            queryset = queryset.filter(author__id=user_id)
-        return queryset
+            all_posts = all_posts.filter(author__id=user_id)
+        return all_posts
+    
     def perform_create(self, serializer):
-        post = serializer.save(author=self.request.user)
+        created_post = serializer.save(author=self.request.user)
         self.request.user.posts_count += 1
         self.request.user.save()
-        
-        return post
+        return created_post
     
     @action(detail=True, methods=['post'])
     def like(self, request, pk=None):
         post = self.get_object()
-        like, created = Like.objects.get_or_create(user=request.user, post=post)
+        like_instance, is_new = Like.objects.get_or_create(user=request.user, post=post)
 
-        if not created:
-            like.delete()
+        if not is_new:
+            like_instance.delete()
             post.likes_ct -= 1
             post.save()
             return Response({'status': 'unliked', 'likes_ct': post.likes_ct})
@@ -53,10 +53,9 @@ class PostViewSet(viewsets.ModelViewSet):
     @action(detail=False, methods=['get'])
     def feed(self, request):
         from social.models import Follow
-        following_users = Follow.objects.filter(follower=request.user).values_list('following', flat=True)
-        posts = Post.objects.filter(author__in=following_users)
+        following_ids = Follow.objects.filter(follower=request.user).values_list('following', flat=True)
+        feed_posts = Post.objects.filter(author__in=following_ids)
 
-        page = self.paginate_queryset(posts)
-        serializer = self.get_serializer(page, many=True)
+        paginated_posts = self.paginate_queryset(feed_posts)
+        serializer = self.get_serializer(paginated_posts, many=True)
         return self.get_paginated_response(serializer.data)
-    

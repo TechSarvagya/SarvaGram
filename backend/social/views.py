@@ -9,24 +9,24 @@ User = get_user_model()
 
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
-def fllw_user(request, user_id):
+def follow_user(request, user_id):
     try:
-        userfollow = User.objects.get(id=user_id)
+        target_user = User.objects.get(id=user_id)
 
-        if userfollow == request.user:
+        if target_user == request.user:
             return Response({'error': 'You cannot follow yourself'}, 
                           status=status.HTTP_400_BAD_REQUEST)
 
-        follow, created = Follow.objects.get_or_create(
+        follow_relationship, is_new = Follow.objects.get_or_create(
             follower=request.user,
-            following=userfollow
+            following=target_user
         )
 
-        if created:
+        if is_new:
             request.user.fllwing_count += 1
             request.user.save()
-            userfollow.fllwers_count += 1
-            userfollow.save()
+            target_user.fllwers_count += 1
+            target_user.save()
             return Response({'status': 'following'}, status=status.HTTP_201_CREATED)
 
         return Response({'status': 'already following'}, status=status.HTTP_200_OK)
@@ -36,21 +36,21 @@ def fllw_user(request, user_id):
 
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
-def unfllw_user(request, user_id):
+def unfollow_user(request, user_id):
     try:
-        userunfollow = User.objects.get(id=user_id)
+        target_user = User.objects.get(id=user_id)
 
-        follow = Follow.objects.filter(
+        follow_relationship = Follow.objects.filter(
             follower=request.user,
-            following=userunfollow
+            following=target_user
         ).first()
 
-        if follow:
-            follow.delete()
+        if follow_relationship:
+            follow_relationship.delete()
             request.user.fllwing_count -= 1
             request.user.save()
-            userunfollow.fllwers_count -= 1
-            userunfollow.save()
+            target_user.fllwers_count -= 1
+            target_user.save()
             return Response({'status': 'unfollowed'}, status=status.HTTP_200_OK)
 
         return Response({'status': 'not following'}, status=status.HTTP_400_BAD_REQUEST)

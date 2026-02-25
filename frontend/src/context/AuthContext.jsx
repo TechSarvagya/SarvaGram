@@ -14,8 +14,8 @@ export const AuthProvider = ({ children }) => {
   }, [])
 
   const checkAuth = async () => {
-    const token = localStorage.getItem('access_token')
-    if (token) {
+    const access_token = localStorage.getItem('access_token')
+    if (access_token) {
       try {
         const response = await api.get('/auth/users/me/')
         setUser(response.data)
@@ -52,7 +52,7 @@ export const AuthProvider = ({ children }) => {
         username,
         email,
         password,
-        password2: password
+        password_confirmation: password
       })
       return await login(username, password)
     } catch (error) {
@@ -78,5 +78,10 @@ export const AuthProvider = ({ children }) => {
     logout,
   }
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  )
 }
+

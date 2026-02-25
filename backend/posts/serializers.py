@@ -27,10 +27,10 @@ class PostSerializer(serializers.ModelSerializer):
                   'comments_ct', 'is_liked', 'comments', 'created_at', 'updated_at']
         read_only_fields = ['likes_ct', 'comments_ct']
 
-    def get_is_liked(self, obj):
-        request = self.context.get('request')
-        if request and request.user.is_authenticated:
-            return Like.objects.filter(user=request.user, post=obj).exists()
+    def get_is_liked(self, post_instance):
+        request_context = self.context.get('request')
+        if request_context and request_context.user.is_authenticated:
+            return Like.objects.filter(user=request_context.user, post=post_instance).exists()
         return False
 
     def create(self, validated_data):

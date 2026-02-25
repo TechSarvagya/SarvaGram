@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react'
 import { useParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import PostCard from '../components/PostCard'
+import EditProfileModal from '../components/EditProfileModal'
 import { AuthContext } from '../context/AuthContext'
 import api from '../services/api'
 import './Profile.css'
@@ -13,6 +14,7 @@ const Profile = () => {
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [isFollowing, setIsFollowing] = useState(false)
+  const [showEditModal, setShowEditModal] = useState(false)
 
   const isOwnProfile = currentUser?.id === parseInt(userId)
 
@@ -57,6 +59,10 @@ const Profile = () => {
     }
   }
 
+  const handleUpdateProfile = (updated_user) => {
+    setUser(updated_user)
+  }
+
   if (loading || !user) {
     return (
       <>
@@ -73,20 +79,24 @@ const Profile = () => {
       <Navbar />
       <div className="container">
         <div className="profile-header card">
-          <div className="profile-cover">
-            {user.cover_photo ? (
-              <img src={user.cover_photo} alt="Cover" />
-            ) : (
-              <div className="profile-cover-placeholder" />
-            )}
+          <div className="profile-cover-container">
+            <div className="profile-cover">
+              {user.cover_photo ? (
+                <img src={user.cover_photo} alt="Cover" />
+              ) : (
+                <div className="profile-cover-placeholder" />
+              )}
+            </div>
           </div>
 
           <div className="profile-info">
-            <img
-              src={user.avatar || 'https://via.placeholder.com/120'}
-              alt={user.username}
-              className="profile-avatar"
-            />
+            <div className="avatar-container">
+              <img
+                src={user.avatar || 'https://via.placeholder.com/120'}
+                alt={user.username}
+                className="profile-avatar"
+              />
+            </div>
 
             <div className="profile-details">
               <h1 className="profile-username">{user.username}</h1>
@@ -107,14 +117,23 @@ const Profile = () => {
                 </div>
               </div>
 
-              {!isOwnProfile && (
-                <button
-                  onClick={handleFollow}
-                  className={`btn ${isFollowing ? 'btn-secondary' : 'btn-primary'}`}
-                >
-                  {isFollowing ? 'Following' : 'Follow'}
-                </button>
-              )}
+              <div className="profile-actions">
+                {isOwnProfile ? (
+                  <button
+                    onClick={() => setShowEditModal(true)}
+                    className="btn btn-primary"
+                  >
+                    Edit My Profile
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleFollow}
+                    className={`btn ${isFollowing ? 'btn-secondary' : 'btn-primary'}`}
+                  >
+                    {isFollowing ? 'Following' : 'Follow'}
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -130,8 +149,17 @@ const Profile = () => {
           )}
         </div>
       </div>
+
+      {showEditModal && (
+        <EditProfileModal
+          user={user}
+          onClose={() => setShowEditModal(false)}
+          onUpdateSuccess={handleUpdateProfile}
+        />
+      )}
     </>
   )
 }
 
 export default Profile
+

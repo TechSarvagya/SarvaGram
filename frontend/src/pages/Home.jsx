@@ -8,7 +8,7 @@ import './Home.css'
 const Home = () => {
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
-  const [page, setPage] = useState(1)
+  const [page_number, setPageNumber] = useState(1)
   const [hasMore, setHasMore] = useState(true)
 
   useEffect(() => {
@@ -17,7 +17,7 @@ const Home = () => {
 
   const fetchPosts = async () => {
     try {
-      const response = await api.get(`/posts/?page=${page}`)
+      const response = await api.get(`/posts/?page=${page_number}`)
       setPosts([...posts, ...response.data.results])
       setHasMore(!!response.data.next)
       setLoading(false)
@@ -27,12 +27,12 @@ const Home = () => {
     }
   }
 
-  const handlePostCreated = (newPost) => {
-    setPosts([newPost, ...posts])
+  const handlePostCreated = (new_post) => {
+    setPosts([new_post, ...posts])
   }
 
   const loadMore = () => {
-    setPage(page + 1)
+    setPageNumber(page_number + 1)
     fetchPosts()
   }
 

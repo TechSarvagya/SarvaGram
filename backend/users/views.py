@@ -10,6 +10,8 @@ from .serializers import (
     UserProfileSerializer,
     CustomTokenObtainPairSerializer
 )
+from PIL import Image
+import os
 
 User = get_user_model()
 
@@ -44,8 +46,97 @@ class UserListView(generics.ListAPIView):
             queryset = queryset.filter(username__icontains=search)
         return queryset
 
-@api_view(['GET'])
+@api_view(['GET', 'PATCH'])
 @permission_classes([IsAuthenticated])
-def current_user(request):
-    serializer = UserSerializer(request.user)
-    return Response(serializer.data)
+def current_user_profile(request):
+    if request.method == 'GET':
+        serializer = UserSerializer(request.user)
+        return Response(serializer.data)
+    
+    elif request.method == 'PATCH':
+        serializer = UserSerializer(request.user, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def upload_profile_photo(request):
+    if 'photo' not in request.FILES:
+        return Response(
+            {"error": "No photo provided"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    photo_file = request.FILES['photo']
+    
+    if not photo_file.content_type.startswith('image'):
+        return Response(
+            {"error": "File must be an image"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    if photo_file.size > 5 * 1024 * 1024:
+        return Response(
+            {"error": "File size must be less than 5MB"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    try:
+        image = Image.open(photo_file)
+        image.verify()
+        
+        request.user.avatar.delete(save=False)
+        request.user.avatar = photo_file
+        request.user.save()
+        
+        serializer = UserSerializer(request.user)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+    
+    except Exception as error:
+        return Response(
+            {"error": f"Invalid image: {str(error)}"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def upload_cover_photo(request):
+    if 'photo' not in request.FILES:
+        return Response(
+            {"error": "No photo provided"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    photo_file = request.FILES['photo']
+    
+    if not photo_file.content_type.startswith('image'):
+        return Response(
+            {"error": "File must be an image"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    if photo_file.size > 5 * 1024 * 1024:
+        return Response(
+            {"error": "File size must be less than 5MB"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+    
+    try:
+        image = Image.open(photo_file)
+        image.verify()
+        
+        request.user.cover_photo.delete(save=False)
+        request.user.cover_photo = photo_file
+        request.user.save()
+        
+        serializer = UserSerializer(request.user)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+    
+    except Exception as error:
+        return Response(
+            {"error": f"Invalid image: {str(error)}"},
+            status=status.HTTP_400_BAD_REQUEST
+        )

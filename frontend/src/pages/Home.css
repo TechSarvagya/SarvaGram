@@ -1,24 +1,50 @@
+.home-container {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 90px 20px 40px;
+}
+
+.create-post-section {
+  margin-bottom: 30px;
+}
+
 .loading {
   text-align: center;
   padding: 40px;
-  color: #657786;
+  color: white;
+  font-weight: 600;
+  animation: pulse 1.5s ease-in-out infinite;
 }
 
 .no-posts {
   text-align: center;
   padding: 60px 20px;
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f0f0f0;
 }
 
 .no-posts p {
-  color: #657786;
+  color: #6b7280;
   font-size: 16px;
+  font-weight: 500;
 }
 
 .load-more-btn {
   width: 100%;
-  padding: 12px;
-  margin-top: 20px;
+  padding: 14px;
+  margin-top: 30px;
 }
+
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+

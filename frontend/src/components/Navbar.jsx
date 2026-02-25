@@ -20,31 +20,35 @@ const Navbar = () => {
           onClick={() => navigate('/')}
           title="Home"
         >
-          🏠
+          <span>🏠</span>
+          <span>Home</span>
         </button>
 
         <button 
           className={`nav-btn ${location.pathname === '/search' ? 'active' : ''}`}
           onClick={() => navigate('/search')}
-          title="Search"
+          title="Search Users"
         >
-          🔍
+          <span>🔍</span>
+          <span>Search</span>
         </button>
 
         <button 
           className={`nav-btn ${location.pathname.includes('/profile') ? 'active' : ''}`}
           onClick={() => navigate(`/profile/${user?.id}`)}
-          title="Profile"
+          title="My Profile"
         >
-          👤
+          <span>👤</span>
+          <span>Profile</span>
         </button>
 
         <button 
-          className="nav-btn"
+          className="logout-btn"
           onClick={logout}
           title="Logout"
         >
-          🚪
+          <span>🚪</span>
+          <span>Logout</span>
         </button>
       </div>
     </nav>

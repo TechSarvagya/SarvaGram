@@ -5,16 +5,16 @@ import './PostCard.css'
 
 const PostCard = ({ post, onUpdate }) => {
   const [isLiked, setIsLiked] = useState(post.is_liked)
-  const [likesCount, setLikesCount] = useState(post.likes_ct)
+  const [total_likes, setTotalLikes] = useState(post.likes_ct)
   const [showComments, setShowComments] = useState(false)
-  const [comment, setComment] = useState('')
+  const [comment_content, setCommentContent] = useState('')
   const navigate = useNavigate()
 
   const handleLike = async () => {
     try {
       const response = await api.post(`/posts/${post.id}/like/`)
       setIsLiked(!isLiked)
-      setLikesCount(response.data.likes_ct)
+      setTotalLikes(response.data.likes_ct)
     } catch (error) {
       console.error('Error liking post:', error)
     }
@@ -22,11 +22,11 @@ const PostCard = ({ post, onUpdate }) => {
 
   const handleComment = async (e) => {
     e.preventDefault()
-    if (!comment.trim()) return
+    if (!comment_content.trim()) return
 
     try {
-      await api.post(`/posts/${post.id}/comment/`, { content: comment })
-      setComment('')
+      await api.post(`/posts/${post.id}/comment/`, { content: comment_content })
+      setCommentContent('')
       setShowComments(true)
       if (onUpdate) onUpdate()
     } catch (error) {
@@ -34,15 +34,15 @@ const PostCard = ({ post, onUpdate }) => {
     }
   }
 
-  const formatDate = (dateString) => {
-    const date = new Date(dateString)
+  const formatDate = (date_string) => {
+    const date = new Date(date_string)
     const now = new Date()
-    const diff = Math.floor((now - date) / 1000)
+    const time_diff = Math.floor((now - date) / 1000)
 
-    if (diff < 60) return 'Just now'
-    if (diff < 3600) return `${Math.floor(diff / 60)}m ago`
-    if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
-    if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`
+    if (time_diff < 60) return 'Just now'
+    if (time_diff < 3600) return `${Math.floor(time_diff / 60)}m ago`
+    if (time_diff < 86400) return `${Math.floor(time_diff / 3600)}h ago`
+    if (time_diff < 604800) return `${Math.floor(time_diff / 86400)}d ago`
     return date.toLocaleDateString()
   }
 
@@ -77,7 +77,7 @@ const PostCard = ({ post, onUpdate }) => {
           className={`action-btn ${isLiked ? 'liked' : ''}`}
           onClick={handleLike}
         >
-          {isLiked ? '❤️' : '🤍'} {likesCount}
+          {isLiked ? '❤️' : '🤍'} {total_likes}
         </button>
 
         <button 

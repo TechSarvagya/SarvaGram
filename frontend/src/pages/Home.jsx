@@ -18,7 +18,9 @@ const Home = () => {
   const fetchPosts = async () => {
     try {
       const response = await api.get(`/posts/?page=${page_number}`)
-      setPosts([...posts, ...response.data.results])
+      const postsData = response.data.results || response.data || []
+      const postsArray = Array.isArray(postsData) ? postsData : []
+      setPosts([...posts, ...postsArray])
       setHasMore(!!response.data.next)
       setLoading(false)
     } catch (error) {

@@ -13,6 +13,7 @@ const Profile = () => {
   const [user, setUser] = useState(null)
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
   const [isFollowing, setIsFollowing] = useState(false)
   const [showEditModal, setShowEditModal] = useState(false)
 
@@ -28,18 +29,23 @@ const Profile = () => {
       const response = await api.get(`/auth/users/${userId}/`)
       setUser(response.data)
       setIsFollowing(response.data.is_following)
+      setError(null)
     } catch (error) {
       console.error('Error fetching user:', error)
+      setUser(null)
+      setError('Failed to load user profile. Please try again.')
     }
   }
 
   const fetchUserPosts = async () => {
     try {
       const response = await api.get(`/posts/?user_id=${userId}`)
-      setPosts(response.data.results)
-      setLoading(false)
+      const postsData = Array.isArray(response.data) ? response.data : response.data.results || []
+      setPosts(postsData)
     } catch (error) {
       console.error('Error fetching posts:', error)
+      setPosts([])
+    } finally {
       setLoading(false)
     }
   }
@@ -63,12 +69,25 @@ const Profile = () => {
     setUser(updated_user)
   }
 
-  if (loading || !user) {
+  if (loading) {
     return (
       <>
         <Navbar />
         <div className="container">
           <div className="loading">Loading profile...</div>
+        </div>
+      </>
+    )
+  }
+
+  if (error || !user) {
+    return (
+      <>
+        <Navbar />
+        <div className="container">
+          <div className="error" style={{ padding: '20px', textAlign: 'center', color: '#ff6b00' }}>
+            {error || 'User not found'}
+          </div>
         </div>
       </>
     )

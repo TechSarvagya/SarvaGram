@@ -6,7 +6,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('users.urls')),
-    path('api/posts/', include('posts.urls')),
+    path('api/', include('posts.urls')),
     path('api/social/', include('social.urls')),
 ]
 

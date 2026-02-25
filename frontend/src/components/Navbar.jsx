@@ -25,6 +25,15 @@ const Navbar = () => {
         </button>
 
         <button 
+          className={`nav-btn ${location.pathname === '/stories' ? 'active' : ''}`}
+          onClick={() => navigate('/stories')}
+          title="Stories"
+        >
+          <span>📖</span>
+          <span>Stories</span>
+        </button>
+
+        <button 
           className={`nav-btn ${location.pathname === '/search' ? 'active' : ''}`}
           onClick={() => navigate('/search')}
           title="Search Users"

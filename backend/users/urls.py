@@ -18,5 +18,5 @@ urlpatterns = [
     path('users/me/', current_user_profile, name='current-user'),
     path('users/me/upload-avatar/', upload_profile_photo, name='upload-avatar'),
     path('users/me/upload-cover/', upload_cover_photo, name='upload-cover'),
-    path('users/<str:pk>/', UserProfileView.as_view(), name='user-profile'),
+    path('users/<int:pk>/', UserProfileView.as_view(), name='user-profile'),
 ]

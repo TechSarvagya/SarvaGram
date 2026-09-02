@@ -1,5 +1,7 @@
+'use client'
+
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useRouter } from 'next/navigation'
 import api from '../services/api'
 import './PostCard.css'
 
@@ -8,7 +10,7 @@ const PostCard = ({ post, onUpdate }) => {
   const [total_likes, setTotalLikes] = useState(post.likes_ct)
   const [showComments, setShowComments] = useState(false)
   const [comment_content, setCommentContent] = useState('')
-  const navigate = useNavigate()
+  const router = useRouter()
 
   const handleLike = async () => {
     try {
@@ -53,12 +55,12 @@ const PostCard = ({ post, onUpdate }) => {
           src={post.author.avatar || 'https://via.placeholder.com/50'}
           alt={post.author.username}
           className="post-avatar"
-          onClick={() => navigate(`/profile/${post.author.id}`)}
+          onClick={() => router.push(`/profile/${post.author.id}`)}
         />
         <div className="post-author-info">
-          <span 
+          <span
             className="post-username"
-            onClick={() => navigate(`/profile/${post.author.id}`)}
+            onClick={() => router.push(`/profile/${post.author.id}`)}
           >
             {post.author.username}
           </span>
@@ -68,22 +70,14 @@ const PostCard = ({ post, onUpdate }) => {
 
       {post.content && <p className="post-content">{post.content}</p>}
 
-      {post.image && (
-        <img src={post.image} alt="Post" className="post-image" />
-      )}
+      {post.image && <img src={post.image} alt="Post" className="post-image" />}
 
       <div className="post-actions">
-        <button 
-          className={`action-btn ${isLiked ? 'liked' : ''}`}
-          onClick={handleLike}
-        >
+        <button className={`action-btn ${isLiked ? 'liked' : ''}`} onClick={handleLike}>
           {isLiked ? '❤️' : '🤍'} {total_likes}
         </button>
 
-        <button 
-          className="action-btn"
-          onClick={() => setShowComments(!showComments)}
-        >
+        <button className="action-btn" onClick={() => setShowComments(!showComments)}>
           💬 {post.comments_ct}
         </button>
       </div>
@@ -100,8 +94,8 @@ const PostCard = ({ post, onUpdate }) => {
           <form onSubmit={handleComment} className="comment-form">
             <input
               type="text"
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
+              value={comment_content}
+              onChange={(e) => setCommentContent(e.target.value)}
               placeholder="Write a comment..."
               className="input"
             />

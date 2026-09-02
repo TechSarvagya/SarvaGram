@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, useRef } from 'react'
 import api from '../services/api'
 import './PhotoUploader.css'

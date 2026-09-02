@@ -1,8 +1,10 @@
 .navbar {
-  background: linear-gradient(135deg, rgba(255, 149, 0, 0.98) 0%, rgba(255, 107, 0, 0.98) 100%);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  padding: 0 20px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 247, 237, 0.78) 100%),
+    linear-gradient(135deg, rgba(255, 149, 0, 0.18), rgba(249, 115, 22, 0.1));
+  backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: 0 16px 42px rgba(111, 56, 9, 0.18);
+  padding: 0 22px;
   position: fixed;
   top: 0;
   left: 0;
@@ -11,124 +13,222 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 70px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  min-height: 66px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  animation: navDrop 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: 0;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.52), transparent 40%),
+    radial-gradient(circle at 14% 50%, rgba(255, 149, 0, 0.16), transparent 28%);
+  pointer-events: none;
 }
 
 .navbar-brand {
-  font-size: 28px;
+  color: #7c2d12;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
   font-weight: 800;
-  background: linear-gradient(90deg, #ffffff 0%, #f0f0f0 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
   cursor: pointer;
-  transition: transform 0.2s ease;
-  letter-spacing: -1px;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .navbar-brand:hover {
-  transform: scale(1.05);
+  transform: translateY(-1px);
+  filter: drop-shadow(0 10px 16px rgba(249, 115, 22, 0.22));
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff9500 0%, #ff6b00 100%);
+  color: white;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 10px 22px rgba(249, 115, 22, 0.34);
 }
 
 .navbar-actions {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   align-items: center;
 }
 
 .nav-btn {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.48);
   border: none;
-  color: white;
+  color: #7c2d12;
   cursor: pointer;
-  padding: 12px 16px;
-  border-radius: 8px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  font-weight: 600;
-  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease, color 0.24s ease;
+  font-weight: 700;
+  font-size: 14px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   position: relative;
   white-space: nowrap;
   text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.38);
 }
 
 .nav-btn::before {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: white;
-  border-radius: 2px 2px 0 0;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 149, 0, 0.28), rgba(255, 255, 255, 0.1));
+  opacity: 0;
+  transition: opacity 0.24s ease;
 }
 
 .nav-btn:hover::before {
-  transform: scaleX(1);
-  transform-origin: left;
+  opacity: 1;
 }
 
 .nav-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.82);
   transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(127, 29, 29, 0.12);
 }
 
 .nav-btn.active {
-  background: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #ff9500 0%, #ff6b00 100%);
+  color: white;
+  box-shadow: 0 12px 24px rgba(249, 115, 22, 0.28);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .nav-btn.active::before {
-  transform: scaleX(1);
-  transform-origin: left;
+  opacity: 0;
+}
+
+.nav-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: 15px;
+  line-height: 1;
 }
 
 .logout-btn {
-  background: rgba(239, 68, 68, 0.9);
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.68);
+  color: #991b1b;
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  padding: 10px 16px;
+  border-radius: 999px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease, color 0.24s ease;
   font-size: 14px;
-  margin-left: 8px;
+  margin-left: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
 }
 
 .logout-btn:hover {
-  background: rgba(239, 68, 68, 1);
+  background: #ef4444;
+  color: white;
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 12px 24px rgba(239, 68, 68, 0.26);
 }
 
 .logout-btn:active {
   transform: translateY(0);
 }
 
-@media (max-width: 600px) {
+@keyframes navDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
   .navbar {
+    top: 0;
+    width: 100%;
+    min-height: 60px;
     padding: 0 12px;
-    height: 60px;
   }
 
   .navbar-brand {
-    font-size: 22px;
+    font-size: 0;
+    gap: 0;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
   }
 
   .nav-btn {
-    padding: 10px 12px;
-    font-size: 13px;
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .nav-btn span:not(.nav-icon),
+  .logout-btn span:not(.nav-icon) {
+    display: none;
   }
 
   .logout-btn {
-    padding: 8px 14px;
-    font-size: 12px;
-    margin-left: 6px;
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    padding: 0;
+    margin-left: 0;
+  }
+
+  .navbar-actions {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar {
+    padding: 0 8px;
+  }
+
+  .brand-mark,
+  .nav-btn,
+  .logout-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-icon {
+    width: 20px;
+    height: 20px;
   }
 }

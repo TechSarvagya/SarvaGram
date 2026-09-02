@@ -5,6 +5,13 @@
   background: white;
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  animation: cardRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.32s ease, box-shadow 0.32s ease;
+}
+
+.profile-header:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 56px rgba(111, 56, 9, 0.18);
 }
 
 .profile-cover-container {
@@ -13,8 +20,10 @@
 
 .profile-cover {
   height: 220px;
-  background: linear-gradient(135deg, #ff9500 0%, #ff6b00 100%);
+  background: linear-gradient(135deg, #ff9500 0%, #ff6b00 54%, #667eea 100%);
+  background-size: 160% 160%;
   position: relative;
+  animation: coverFlow 8s ease-in-out infinite alternate;
 }
 
 .profile-cover img {
@@ -55,6 +64,12 @@
   object-fit: cover;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   background: #f3f4f6;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.profile-avatar:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 16px 38px rgba(111, 56, 9, 0.26);
 }
 
 .profile-details {
@@ -103,6 +118,11 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
 }
 
 .stat strong {
@@ -170,6 +190,7 @@
   font-size: 20px;
   font-weight: 700;
   color: #1f2937;
+  animation: pageRise 0.55s ease both;
 }
 
 .profile-posts .no-posts {
@@ -181,6 +202,11 @@
   border: 1px solid #f0f0f0;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   font-size: 16px;
+}
+
+@keyframes coverFlow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
 }
 
 @media (max-width: 600px) {
@@ -203,4 +229,3 @@
     font-size: 14px;
   }
 }
-

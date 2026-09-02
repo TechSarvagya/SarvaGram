@@ -5,6 +5,14 @@
   padding: 24px;
   margin-bottom: 24px;
   border: 1px solid #f0f0f0;
+  animation: cardRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.story-upload:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 149, 0, 0.32);
+  box-shadow: 0 22px 52px rgba(111, 56, 9, 0.18);
 }
 
 .story-upload h3 {
@@ -21,6 +29,7 @@
   overflow: hidden;
   max-height: 300px;
   background: #f3f4f6;
+  animation: mediaReveal 0.35s ease both;
 }
 
 .story-preview img {
@@ -68,12 +77,14 @@
   padding: 40px;
   text-align: center;
   background: #fff7ed;
-  transition: all 0.3s ease;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .upload-placeholder:hover {
   border-color: #ff9500;
   background: #ffe8cc;
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(255, 149, 0, 0.12);
 }
 
 .upload-placeholder span {
@@ -91,12 +102,13 @@
   font-family: inherit;
   outline: none;
   margin-bottom: 16px;
-  transition: all 0.3s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .story-caption-input:focus {
   border-color: #ff9500;
-  box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.1);
+  box-shadow: 0 0 0 4px rgba(255, 149, 0, 0.12);
+  transform: translateY(-1px);
 }
 
 .story-caption-input:disabled {
@@ -125,6 +137,8 @@
 }
 
 .upload-story-btn {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   background: linear-gradient(135deg, #ff9500 0%, #ff6b00 100%);
   color: white;
@@ -135,6 +149,19 @@
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 4px 12px rgba(255, 149, 0, 0.3);
+}
+
+.upload-story-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.35) 45%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.5s ease;
+}
+
+.upload-story-btn:hover::after {
+  transform: translateX(120%);
 }
 
 .upload-story-btn:hover:not(:disabled) {
@@ -148,17 +175,25 @@
 }
 
 .stories-feed {
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
   padding: 24px;
-  border: 1px solid #f0f0f0;
+  border: 1px solid rgba(148, 163, 184, 0.18);
   margin-bottom: 24px;
+  animation: cardRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.stories-feed:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 149, 0, 0.3);
+  box-shadow: 0 22px 52px rgba(111, 56, 9, 0.16);
 }
 
 .stories-feed h2 {
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 800;
   color: #1f2937;
   margin-bottom: 20px;
 }
@@ -192,10 +227,11 @@
   gap: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
+  padding: 6px 4px;
 }
 
 .story-group-item:hover {
-  transform: scale(1.05);
+  transform: translateY(-4px) scale(1.04);
 }
 
 .story-group-avatar {
@@ -208,12 +244,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
 }
 
 .story-group-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.42s ease;
+}
+
+.story-group-item:hover .story-group-avatar {
+  border-color: #ff6b00;
+  box-shadow: 0 10px 22px rgba(255, 149, 0, 0.28);
+}
+
+.story-group-item:hover .story-group-avatar img {
+  transform: scale(1.08);
 }
 
 .story-group-name {
@@ -273,6 +320,7 @@
   display: flex;
   flex-direction: column;
   z-index: 2000;
+  animation: viewerFade 0.28s ease both;
 }
 
 .story-viewer-header {
@@ -364,6 +412,7 @@
 
 .story-close-btn:hover {
   background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg) scale(1.06);
 }
 
 .story-image-container {
@@ -379,6 +428,7 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  animation: storyImageIn 0.35s ease both;
 }
 
 .story-caption {
@@ -533,6 +583,7 @@
 
 .viewer-item:hover {
   background: #f9fafb;
+  transform: translateX(4px);
 }
 
 .viewer-avatar {
@@ -571,6 +622,33 @@
   padding: 60px 20px;
   color: #6b7280;
   font-size: 15px;
+}
+
+@keyframes mediaReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes viewerFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes storyImageIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @media (max-width: 600px) {

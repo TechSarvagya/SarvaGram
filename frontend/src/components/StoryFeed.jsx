@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, useEffect } from 'react'
 import api from '../services/api'
 import StoryViewer from './StoryViewer'
@@ -17,7 +19,7 @@ const StoryFeed = () => {
   const fetchStories = async () => {
     try {
       setLoading(true)
-      const response = await api.get('/posts/stories/feed/')
+      const response = await api.get('/stories/feed/')
       setStoryGroups(response.data)
       setError('')
     } catch (err) {

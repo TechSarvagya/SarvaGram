@@ -1,41 +1,54 @@
-import { useState, useEffect } from 'react'
-import Navbar from '../components/Navbar'
-import CreatePost from '../components/CreatePost'
-import PostCard from '../components/PostCard'
-import api from '../services/api'
-import './Home.css'
+'use client'
+
+import { useState, useEffect, useCallback, useContext } from 'react'
+import { useRouter } from 'next/navigation'
+import Navbar from '../src/components/Navbar'
+import CreatePost from '../src/components/CreatePost'
+import PostCard from '../src/components/PostCard'
+import { AuthContext } from '../src/context/AuthContext'
+import api from '../src/services/api'
 
 const Home = () => {
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [page_number, setPageNumber] = useState(1)
   const [hasMore, setHasMore] = useState(true)
+  const router = useRouter()
+  const { user, loading: authLoading } = useContext(AuthContext)
 
-  useEffect(() => {
-    fetchPosts()
-  }, [])
-
-  const fetchPosts = async () => {
+  const fetchPosts = useCallback(async (page = page_number) => {
     try {
-      const response = await api.get(`/posts/?page=${page_number}`)
+      const response = await api.get(`/posts/?page=${page}`)
       const postsData = response.data.results || response.data || []
       const postsArray = Array.isArray(postsData) ? postsData : []
-      setPosts([...posts, ...postsArray])
+      setPosts((currentPosts) => page === 1 ? postsArray : [...currentPosts, ...postsArray])
       setHasMore(!!response.data.next)
       setLoading(false)
     } catch (error) {
       console.error('Error fetching posts:', error)
       setLoading(false)
     }
-  }
+  }, [page_number])
+
+  useEffect(() => {
+    if (authLoading) return
+    if (!user) {
+      router.replace('/login')
+      return
+    }
+    fetchPosts(1)
+  }, [authLoading, user, router, fetchPosts])
 
   const handlePostCreated = (new_post) => {
     setPosts([new_post, ...posts])
   }
 
+  if (authLoading || !user) return null
+
   const loadMore = () => {
-    setPageNumber(page_number + 1)
-    fetchPosts()
+    const nextPage = page_number + 1
+    setPageNumber(nextPage)
+    fetchPosts(nextPage)
   }
 
   return (

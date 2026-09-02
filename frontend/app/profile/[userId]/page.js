@@ -1,15 +1,18 @@
-import { useState, useEffect, useContext } from 'react'
-import { useParams } from 'react-router-dom'
-import Navbar from '../components/Navbar'
-import PostCard from '../components/PostCard'
-import EditProfileModal from '../components/EditProfileModal'
-import { AuthContext } from '../context/AuthContext'
-import api from '../services/api'
-import './Profile.css'
+'use client'
+
+import { useState, useEffect, useContext, useCallback } from 'react'
+import { useParams, useRouter } from 'next/navigation'
+import Navbar from '../../../src/components/Navbar'
+import PostCard from '../../../src/components/PostCard'
+import EditProfileModal from '../../../src/components/EditProfileModal'
+import { AuthContext } from '../../../src/context/AuthContext'
+import api from '../../../src/services/api'
 
 const Profile = () => {
-  const { userId } = useParams()
-  const { user: currentUser } = useContext(AuthContext)
+  const params = useParams()
+  const router = useRouter()
+  const userId = params?.userId
+  const { user: currentUser, loading: authLoading } = useContext(AuthContext)
   const [user, setUser] = useState(null)
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
@@ -19,12 +22,7 @@ const Profile = () => {
 
   const isOwnProfile = currentUser?.id === parseInt(userId)
 
-  useEffect(() => {
-    fetchUserData()
-    fetchUserPosts()
-  }, [userId])
-
-  const fetchUserData = async () => {
+  const fetchUserData = useCallback(async () => {
     try {
       const response = await api.get(`/auth/users/${userId}/`)
       setUser(response.data)
@@ -35,9 +33,9 @@ const Profile = () => {
       setUser(null)
       setError('Failed to load user profile. Please try again.')
     }
-  }
+  }, [userId])
 
-  const fetchUserPosts = async () => {
+  const fetchUserPosts = useCallback(async () => {
     try {
       const response = await api.get(`/posts/?user_id=${userId}`)
       const postsData = Array.isArray(response.data) ? response.data : response.data.results || []
@@ -48,7 +46,19 @@ const Profile = () => {
     } finally {
       setLoading(false)
     }
-  }
+  }, [userId])
+
+  useEffect(() => {
+    if (authLoading) return
+    if (!currentUser) {
+      router.replace('/login')
+      return
+    }
+    fetchUserData()
+    fetchUserPosts()
+  }, [authLoading, currentUser, router, fetchUserData, fetchUserPosts])
+
+  if (authLoading || !currentUser) return null
 
   const handleFollow = async () => {
     try {
@@ -181,4 +191,3 @@ const Profile = () => {
 }
 
 export default Profile
-

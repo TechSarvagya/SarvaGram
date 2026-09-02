@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import api from '../services/api'
 import './Stories.css'
@@ -47,7 +49,7 @@ const StoryUpload = ({ onStoryCreated }) => {
         formData.append('caption', caption)
       }
 
-      const response = await api.post('/posts/stories/', formData, {
+      const response = await api.post('/stories/', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       })
 

@@ -1,62 +1,45 @@
+'use client'
+
 import { useContext } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { AuthContext } from '../context/AuthContext'
 import './Navbar.css'
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext)
-  const navigate = useNavigate()
-  const location = useLocation()
+  const pathname = usePathname()
 
   return (
     <nav className="navbar">
-      <div className="navbar-brand" onClick={() => navigate('/')}>
-        SarvaGram
-      </div>
+      <Link href="/" className="navbar-brand">
+        <span className="brand-mark">SG</span>
+        <span>SarvaGram</span>
+      </Link>
 
       <div className="navbar-actions">
-        <button 
-          className={`nav-btn ${location.pathname === '/' ? 'active' : ''}`}
-          onClick={() => navigate('/')}
-          title="Home"
-        >
-          <span>🏠</span>
+        <Link href="/" className={`nav-btn ${pathname === '/' ? 'active' : ''}`} title="Home">
+          <span className="nav-icon">🏠</span>
           <span>Home</span>
-        </button>
+        </Link>
 
-        <button 
-          className={`nav-btn ${location.pathname === '/stories' ? 'active' : ''}`}
-          onClick={() => navigate('/stories')}
-          title="Stories"
-        >
-          <span>📖</span>
+        <Link href="/stories" className={`nav-btn ${pathname === '/stories' ? 'active' : ''}`} title="Stories">
+          <span className="nav-icon">📖</span>
           <span>Stories</span>
-        </button>
+        </Link>
 
-        <button 
-          className={`nav-btn ${location.pathname === '/search' ? 'active' : ''}`}
-          onClick={() => navigate('/search')}
-          title="Search Users"
-        >
-          <span>🔍</span>
+        <Link href="/search" className={`nav-btn ${pathname === '/search' ? 'active' : ''}`} title="Search Users">
+          <span className="nav-icon">🔍</span>
           <span>Search</span>
-        </button>
+        </Link>
 
-        <button 
-          className={`nav-btn ${location.pathname.includes('/profile') ? 'active' : ''}`}
-          onClick={() => navigate(`/profile/${user?.id}`)}
-          title="My Profile"
-        >
-          <span>👤</span>
+        <Link href={user ? `/profile/${user.id}` : '/login'} className={`nav-btn ${pathname?.startsWith('/profile') ? 'active' : ''}`} title="My Profile">
+          <span className="nav-icon">👤</span>
           <span>Profile</span>
-        </button>
+        </Link>
 
-        <button 
-          className="logout-btn"
-          onClick={logout}
-          title="Logout"
-        >
-          <span>🚪</span>
+        <button className="logout-btn" onClick={logout} title="Logout">
+          <span className="nav-icon">🚪</span>
           <span>Logout</span>
         </button>
       </div>

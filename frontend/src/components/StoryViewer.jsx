@@ -1,21 +1,37 @@
-import { useState, useEffect } from 'react'
+'use client'
+
+import { useState, useEffect, useContext } from 'react'
 import api from '../services/api'
+import { AuthContext } from '../context/AuthContext'
 import StoryViewers from './StoryViewers'
 import './Stories.css'
 
 const StoryViewer = ({ story_group, on_close, on_next, on_prev, can_next, can_prev, on_story_viewed }) => {
+  const { user } = useContext(AuthContext)
   const [current_story_index, setCurrentStoryIndex] = useState(0)
   const [show_viewers, setShowViewers] = useState(false)
   const [viewer_list, setViewerList] = useState([])
   const [loading_viewers, setLoadingViewers] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [story_time, setStoryTime] = useState('')
 
   const current_story = story_group.stories[current_story_index]
-  const is_creator = current_story.creator.id === getUserId()
+  const is_creator = Boolean(user?.id) && String(current_story.creator.id) === String(user.id)
 
   useEffect(() => {
     markStoryAsViewed()
   }, [current_story])
+
+  useEffect(() => {
+    const updateStoryTime = () => {
+      setStoryTime(getTimeAgo(current_story.created_at))
+    }
+
+    updateStoryTime()
+    const timer = setInterval(updateStoryTime, 60000)
+
+    return () => clearInterval(timer)
+  }, [current_story.created_at])
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -33,7 +49,7 @@ const StoryViewer = ({ story_group, on_close, on_next, on_prev, can_next, can_pr
 
   const markStoryAsViewed = async () => {
     try {
-      await api.post(`/posts/stories/${current_story.id}/view_story/`)
+      await api.post(`/stories/${current_story.id}/view_story/`)
       if (on_story_viewed && !is_creator) {
         on_story_viewed()
       }
@@ -75,7 +91,7 @@ const StoryViewer = ({ story_group, on_close, on_next, on_prev, can_next, can_pr
 
     try {
       setLoadingViewers(true)
-      const response = await api.get(`/posts/stories/${current_story.id}/viewers/`)
+      const response = await api.get(`/stories/${current_story.id}/viewers/`)
       setViewerList(response.data)
     } catch (err) {
       console.error('Failed to load viewers:', err)
@@ -129,7 +145,7 @@ const StoryViewer = ({ story_group, on_close, on_next, on_prev, can_next, can_pr
           />
           <div className="story-creator-info">
             <div className="story-creator-username">{story_group.creator.username}</div>
-            <div className="story-time">{getTimeAgo(current_story.created_at)}</div>
+            <div className="story-time">{story_time}</div>
           </div>
 
           <div className="story-header-actions">
@@ -178,18 +194,6 @@ const StoryViewer = ({ story_group, on_close, on_next, on_prev, can_next, can_pr
       </div>
     </div>
   )
-}
-
-function getUserId() {
-  const auth_data = localStorage.getItem('auth_data')
-  if (auth_data) {
-    try {
-      return JSON.parse(auth_data).user?.id
-    } catch (e) {
-      return null
-    }
-  }
-  return null
 }
 
 function getTimeAgo(timestamp) {

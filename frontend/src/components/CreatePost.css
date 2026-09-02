@@ -5,11 +5,14 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   border: 1px solid #f0f0f0;
   padding: 24px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: cardRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .create-post:hover {
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  transform: translateY(-5px);
+  border-color: rgba(255, 149, 0, 0.28);
+  box-shadow: 0 18px 46px rgba(111, 56, 9, 0.17);
 }
 
 .create-post-header {
@@ -26,6 +29,13 @@
   object-fit: cover;
   border: 2px solid #e5e7eb;
   background: #f3f4f6;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.create-post:hover .create-post-avatar {
+  transform: rotate(-3deg) scale(1.04);
+  border-color: #ffb81c;
+  box-shadow: 0 8px 18px rgba(255, 149, 0, 0.24);
 }
 
 .create-post-textarea {
@@ -37,13 +47,15 @@
   font-family: inherit;
   resize: none;
   outline: none;
-  transition: all 0.3s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
   background: white;
 }
 
 .create-post-textarea:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #ff9500;
+  box-shadow: 0 0 0 4px rgba(255, 149, 0, 0.14);
+  transform: translateY(-1px);
+  background: #fffdf9;
 }
 
 .create-post-textarea::placeholder {
@@ -56,6 +68,7 @@
   border-radius: 12px;
   overflow: hidden;
   background: #f3f4f6;
+  animation: mediaReveal 0.35s ease both;
 }
 
 .image-preview img {
@@ -119,6 +132,8 @@
 }
 
 .submit-post-btn {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, #ff9500 0%, #ff6b00 100%);
   color: white;
   border: none;
@@ -128,6 +143,19 @@
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 15px;
+}
+
+.submit-post-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.35) 45%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.5s ease;
+}
+
+.submit-post-btn:hover::after {
+  transform: translateX(120%);
 }
 
 .submit-post-btn:hover {
@@ -148,4 +176,15 @@
 .image-upload-btn:hover {
   background: rgba(102, 126, 234, 0.1);
   transform: translateY(-2px);
+}
+
+@keyframes mediaReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

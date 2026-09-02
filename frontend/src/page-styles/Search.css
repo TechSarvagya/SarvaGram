@@ -2,6 +2,7 @@
   max-width: 650px;
   margin: 0 auto;
   padding: 90px 20px 40px;
+  animation: pageRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .search-container h1 {
@@ -19,14 +20,15 @@
   border-radius: 12px;
   outline: none;
   margin-bottom: 24px;
-  transition: all 0.3s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   background: white;
   color: #1f2937;
 }
 
 .search-input:focus {
   border-color: #ff9500;
-  box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.2);
+  box-shadow: 0 0 0 4px rgba(255, 149, 0, 0.2);
+  transform: translateY(-2px);
 }
 
 .search-input::placeholder {
@@ -48,13 +50,15 @@
   align-items: center;
   gap: 16px;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: cardRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
   border: 1px solid #f0f0f0;
 }
 
 .user-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-6px);
+  border-color: rgba(255, 149, 0, 0.35);
+  box-shadow: 0 24px 52px rgba(111, 56, 9, 0.18);
 }
 
 .user-avatar {
@@ -65,6 +69,12 @@
   border: 3px solid #feedde;
   background: #fff7ed;
   flex-shrink: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-card:hover .user-avatar {
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 8px 18px rgba(255, 149, 0, 0.28);
 }
 
 .user-info {
@@ -92,6 +102,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   font-size: 16px;
   backdrop-filter: blur(10px);
+  animation: cardRise 0.45s ease both;
 }
 
 @media (max-width: 600px) {
@@ -116,4 +127,3 @@
     font-size: 16px;
   }
 }
-

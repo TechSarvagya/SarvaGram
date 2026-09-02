@@ -1,19 +1,45 @@
 import axios from 'axios'
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api'
+
+const getStoredToken = (key) => {
+  if (typeof window === 'undefined') return null
+
+  const value = sessionStorage.getItem(key)
+  if (value) return value
+
+  const legacyValue = localStorage.getItem(key)
+  if (legacyValue) {
+    sessionStorage.setItem(key, legacyValue)
+    localStorage.removeItem(key)
+    return legacyValue
+  }
+
+  return null
+}
+
+const clearStoredTokens = () => {
+  if (typeof window === 'undefined') return
+  sessionStorage.removeItem('access_token')
+  sessionStorage.removeItem('refresh_token')
+  localStorage.removeItem('access_token')
+  localStorage.removeItem('refresh_token')
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api',
+  baseURL: API_BASE_URL,
 })
 
-// Add token to requests
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('access_token')
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`
+  if (typeof window !== 'undefined') {
+    const token = getStoredToken('access_token')
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`
+    }
   }
   return config
 })
 
-// Handle token refresh
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
@@ -21,21 +47,22 @@ api.interceptors.response.use(
 
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true
-      const refreshToken = localStorage.getItem('refresh_token')
 
-      if (refreshToken) {
-        try {
-          const response = await axios.post(
-            `${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/auth/refresh/`,
-            { refresh: refreshToken }
-          )
-          localStorage.setItem('access_token', response.data.access)
-          originalRequest.headers.Authorization = `Bearer ${response.data.access}`
-          return api(originalRequest)
-        } catch (err) {
-          localStorage.removeItem('access_token')
-          localStorage.removeItem('refresh_token')
-          window.location.href = '/login'
+      if (typeof window !== 'undefined') {
+        const refreshToken = getStoredToken('refresh_token')
+
+        if (refreshToken) {
+          try {
+            const response = await axios.post(`${API_BASE_URL}/auth/refresh/`, {
+              refresh: refreshToken,
+            })
+            sessionStorage.setItem('access_token', response.data.access)
+            originalRequest.headers.Authorization = `Bearer ${response.data.access}`
+            return api(originalRequest)
+          } catch (err) {
+            clearStoredTokens()
+            window.location.href = '/login'
+          }
         }
       }
     }
